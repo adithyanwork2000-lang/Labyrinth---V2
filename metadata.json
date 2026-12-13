@@ -1,0 +1,6 @@
+{
+  "name": "Neon Labyrinth",
+  "description": "A procedural 2D neon maze runner with progressive levels, Fog of War mode, energy orbs, synthesized Web Audio SFX, and keyboard or touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

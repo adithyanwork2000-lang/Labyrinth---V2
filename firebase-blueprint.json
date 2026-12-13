@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player runner profile, high scores, orb wallet, unlocked cosmetics, and challenge progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Runner display nickname shown in multiplayer rooms.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "bestScore": {
+          "type": "number",
+          "description": "Highest cumulative Play campaign score."
+        },
+        "bestLevel": {
+          "type": "number",
+          "description": "Highest Play campaign level reached (1-12)."
+        },
+        "bestStandardScore": {
+          "type": "number",
+          "description": "Highest score in Standard vision mode."
+        },
+        "bestFogScore": {
+          "type": "number",
+          "description": "Highest score in Fog of War mode."
+        },
+        "totalOrbsCollected": {
+          "type": "number",
+          "description": "Lifetime energy orbs recorded in high scores."
+        },
+        "orbBalance": {
+          "type": "number",
+          "description": "Spendable orb currency for cosmetics."
+        },
+        "unlockedTrails": {
+          "type": "array",
+          "description": "List of unlocked trail style IDs."
+        },
+        "unlockedColors": {
+          "type": "array",
+          "description": "List of unlocked runner color IDs."
+        },
+        "unlockedWallThemes": {
+          "type": "array",
+          "description": "List of unlocked maze wall theme IDs."
+        },
+        "equippedTrail": {
+          "type": "string",
+          "enum": ["classic", "rings", "embers", "helix", "prismatic"]
+        },
+        "equippedColor": {
+          "type": "string",
+          "enum": ["cyan", "emerald", "amber", "rose", "violet", "crimson"]
+        },
+        "equippedWallTheme": {
+          "type": "string",
+          "enum": ["cyan", "emerald", "amber", "violet"]
+        },
+        "claimedChallenges": {
+          "type": "array",
+          "description": "IDs of challenges whose orb rewards have been claimed."
+        },
+        "stats": {
+          "type": "object",
+          "description": "Cumulative challenge progress counters."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "nickname",
+        "bestScore",
+        "bestLevel",
+        "bestStandardScore",
+        "bestFogScore",
+        "totalOrbsCollected",
+        "orbBalance",
+        "unlockedTrails",
+        "unlockedColors",
+        "unlockedWallThemes",
+        "equippedTrail",
+        "equippedColor",
+        "equippedWallTheme",
+        "claimedChallenges",
+        "stats",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Isolated private PII record storing the player's Gmail address.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Player Gmail address isolated from the main profile.",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only player progress, high scores, and cosmetic unlocks."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserPrivateAccount"
+      },
+      "description": "Strictly isolated PII subcollection storing the player's Gmail address under docId 'account'."
+    }
+  }
+}
